@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Sinh nhật Xuân Đạt 🎂</title>
+
+<style>
+html,body{
+  margin:0; padding:0;
+  width:100%; height:100%;
+  background:black;
+  overflow:hidden;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ===== SAO NHẤP NHÁY ===== */
+.stars{
+  position:fixed;
+  width:100%; height:100%;
+  z-index:0;
+}
+.stars::after{
+  content:'';
+  position:absolute;
+  width:2px; height:2px;
+  background:white;
+  box-shadow:
+    10vw 20vh white, 30vw 40vh white, 50vw 60vh white,
+    70vw 30vh white, 90vw 80vh white, 20vw 75vh white,
+    80vw 10vh white, 60vw 90vh white;
+  animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.3}
+  to{opacity:1}
+}
+
+/* ===== CHỮ BAY ===== */
+.text{
+  position:absolute;
+  color:#ff8fd8;
+  font-size:26px;
+  font-weight:bold;
+  text-shadow:0 0 10px #ff69b4,0 0 20px #c77dff;
+  animation: float 18s linear infinite;
+  z-index:2;
+}
+@keyframes float{
+  from{transform:translateY(100vh)}
+  to{transform:translateY(-120vh)}
+}
+
+/* ===== CÂU CHÚC ===== */
+.wishes{
+  position:relative;
+  z-index:3;
+  margin-top:90px;
+  text-align:center;
+}
+.wishes p{
+  font-size:22px;
+  color:#ff9ad5;
+  text-shadow:0 0 10px #ff69b4,0 0 18px #c77dff;
+  opacity:0;
+  animation: floatUp 20s infinite;
+}
+.wishes p:nth-child(1){animation-delay:0s}
+.wishes p:nth-child(2){animation-delay:5s}
+.wishes p:nth-child(3){animation-delay:10s}
+.wishes p:nth-child(4){animation-delay:15s}
+
+@keyframes floatUp{
+  0%{opacity:0; transform:translateY(25px)}
+  20%{opacity:1}
+  80%{opacity:1; transform:translateY(-15px)}
+  100%{opacity:0; transform:translateY(-35px)}
+}
+
+/* ===== BÁNH KEM ===== */
+#cake{
+  position:fixed;
+  bottom:90px;
+  left:50%;
+  transform:translateX(-50%);
+  text-align:center;
+  font-size:40px;
+  z-index:4;
+  color:pink;
+}
+#candle{
+  cursor:pointer;
+  animation: flame .6s infinite alternate;
+}
+@keyframes flame{
+  from{transform:scale(1)}
+  to{transform:scale(1.1)}
+}
+
+/* ===== NÚT NHẠC ===== */
+#playMusic{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:12px 22px;
+  font-size:16px;
+  background:linear-gradient(45deg,#ff69b4,#c77dff);
+  color:white;
+  border:none;
+  border-radius:25px;
+  box-shadow:0 0 15px pink;
+  z-index:10;
+}
+
+/* ===== PHÁO HOA ===== */
+#fireworks{
+  position:fixed;
+  top:0; left:0;
+  pointer-events:none;
+  z-index:1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- CÂU CHÚC -->
+<div class="wishes">
+  <p>💖 Mong may mắn và bình an luôn đến với Đạt</p>
+  <p>🌸 Cuộc sống sẽ nhẹ nhàng hơn với Đạt</p>
+  <p>✨ Sao cũng được, khoẻ mạnh là được</p>
+  <p>🎂 Sinh nhật vui vẻ Xuân Đạt</p>
+</div>
+
+<!-- BÁNH KEM -->
+<div id="cake">
+  🎂
+  <div id="candle" onclick="blow()">🕯️</div>
+  <p>Thổi nến đi Xuân Đạt ✨</p>
+</div>
+
+<!-- NÚT NHẠC -->
+<button id="playMusic">🎵 Bật nhạc piano</button>
+<audio id="bgMusic" loop>
+  <source src="nhac.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PHÁO HOA -->
+<canvas id="fireworks"></canvas>
+
+<script>
+/* ===== NHẠC ===== */
+const btn=document.getElementById("playMusic");
+const music=document.getElementById("bgMusic");
+btn.onclick=()=>{ music.play(); btn.style.display="none"; };
+
+/* ===== THỔI NẾN ===== */
+function blow(){
+  document.getElementById("candle").innerHTML="💨";
+  alert("🎉 Chúc mừng sinh nhật Xuân Đạt 🎉");
+}
+
+/* ===== CHỮ BAY NGẪU NHIÊN ===== */
+const messages=[
+"Sinh nhật vui vẻ Xuân Đạt 🎂",
+"Chúc Xuân Đạt luôn hạnh phúc 💖",
+"Tuổi mới nhiều niềm vui ✨",
+"Luôn bình an và mỉm cười 🌸"
+];
+setInterval(()=>{
+  let t=document.createElement("div");
+  t.className="text";
+  t.innerText=messages[Math.floor(Math.random()*messages.length)];
+  t.style.left=Math.random()*70+"vw";
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),18000);
+},2000);
+
+/* ===== PHÁO HOA ===== */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+function rand(a,b){return Math.random()*(b-a)+a}
+class Firework{
+  constructor(){
+    this.x=rand(0,canvas.width);
+    this.y=canvas.height;
+    this.color=`hsl(${rand(0,360)},100%,70%)`;
+    this.exploded=false;
+    this.parts=[];
+  }
+  explode(){
+    for(let i=0;i<30;i++){
+      this.parts.push({
+        x:this.x,y:this.y,
+        dx:rand(-3,3),dy:rand(-3,3),
+        life:60
+      });
+    }
+  }
+  update(){
+    if(!this.exploded){
+      this.y-=4;
+      if(this.y<rand(150,300)){
+        this.exploded=true;
+        this.explode();
+      }
+    }
+  }
+  draw(){
+    ctx.fillStyle=this.color;
+    if(!this.exploded){
+      ctx.fillRect(this.x,this.y,3,3);
+    }else{
+      this.parts.forEach(p=>{
+        ctx.fillRect(p.x,p.y,2,2);
+        p.x+=p.dx; p.y+=p.dy; p.life--;
+      });
+      this.parts=this.parts.filter(p=>p.life>0);
+    }
+  }
+}
+let fireworks=[];
+setInterval(()=>fireworks.push(new Firework()),800);
+(function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  fireworks.forEach(f=>{f.update();f.draw();});
+  requestAnimationFrame(animate);
+})();
+</script>
+
+</body>
+</html>
